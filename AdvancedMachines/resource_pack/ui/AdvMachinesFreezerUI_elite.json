@@ -1,0 +1,318 @@
+{
+    "content": {
+        "type": "panel",
+        "controls": [
+            {
+                "power_bar@SkybluePanelLib.energy_meter": {
+                    "layer": 1,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        7,
+                        17
+                    ],
+                    "size": [
+                        12,
+                        72
+                    ]
+                }
+            },
+            {
+                "ring_energy@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        7,
+                        17
+                    ],
+                    "size": [
+                        12,
+                        72
+                    ]
+                }
+            },
+            {
+                "fluid_disp@SkybluePanelLib.fluid_tank": {
+                    "layer": 1,
+                    "$tank_ticks": "textures/ui/skybluetech/slot_visual/tank_ticks_70",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        32,
+                        17
+                    ],
+                    "size": [
+                        36,
+                        72
+                    ]
+                }
+            },
+            {
+                "ring_tin_fluid_disp@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        32,
+                        17
+                    ],
+                    "size": [
+                        36,
+                        72
+                    ]
+                }
+            },
+            {
+                "progress@SkybluePanelLib.progress_icon_snow": {
+                    "layer": 1,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        80,
+                        36
+                    ]
+                }
+            },
+            {
+                "recipe_check_btn@SkybluePanelLib.recipe_overlay_btn": {
+                    "layer": 4,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        79,
+                        35
+                    ],
+                    "size": [
+                        19,
+                        20
+                    ]
+                }
+            },
+            {
+                "mode_btn_0@SkybluePanelLib.item_button": {
+                    "layer": 2,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        79,
+                        71
+                    ]
+                }
+            },
+            {
+                "mode_btn_1@SkybluePanelLib.item_button": {
+                    "layer": 2,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        97,
+                        71
+                    ]
+                }
+            },
+            {
+                "mode_btn_2@SkybluePanelLib.item_button": {
+                    "layer": 2,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        115,
+                        71
+                    ]
+                }
+            },
+            {
+                "mode_btn_3@SkybluePanelLib.item_button": {
+                    "layer": 2,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        133,
+                        71
+                    ]
+                }
+            },
+            {
+                "mode_btn_4@SkybluePanelLib.item_button": {
+                    "layer": 2,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        151,
+                        71
+                    ]
+                }
+            },
+            {
+                "output_slot_0": {
+                    "type": "stack_panel",
+                    "offset": [
+                        106,
+                        29
+                    ],
+                    "size": [
+                        18,
+                        18
+                    ],
+                    "collection_name": "netease_container",
+                    "controls": [
+                        {
+                            "slot@netease_container.custom_grid_item": {
+                                "collection_index": 0,
+                                "size": [
+                                    18,
+                                    18
+                                ],
+                                "$cell_image_size": [
+                                    18,
+                                    18
+                                ]
+                            }
+                        }
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "layer": 1
+                }
+            },
+            {
+                "ring_out_output_slot_0@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        106,
+                        29
+                    ],
+                    "size": [
+                        18,
+                        18
+                    ]
+                }
+            },
+            {
+                "output_slot_1": {
+                    "type": "stack_panel",
+                    "offset": [
+                        124,
+                        29
+                    ],
+                    "size": [
+                        18,
+                        18
+                    ],
+                    "collection_name": "netease_container",
+                    "controls": [
+                        {
+                            "slot@netease_container.custom_grid_item": {
+                                "collection_index": 1,
+                                "size": [
+                                    18,
+                                    18
+                                ],
+                                "$cell_image_size": [
+                                    18,
+                                    18
+                                ]
+                            }
+                        }
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "layer": 1
+                }
+            },
+            {
+                "ring_out_output_slot_1@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        124,
+                        29
+                    ],
+                    "size": [
+                        18,
+                        18
+                    ]
+                }
+            },
+            {
+                "output_slot_2": {
+                    "type": "stack_panel",
+                    "offset": [
+                        142,
+                        29
+                    ],
+                    "size": [
+                        18,
+                        18
+                    ],
+                    "collection_name": "netease_container",
+                    "controls": [
+                        {
+                            "slot@netease_container.custom_grid_item": {
+                                "collection_index": 2,
+                                "size": [
+                                    18,
+                                    18
+                                ],
+                                "$cell_image_size": [
+                                    18,
+                                    18
+                                ]
+                            }
+                        }
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "layer": 1
+                }
+            },
+            {
+                "ring_out_output_slot_2@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        142,
+                        29
+                    ],
+                    "size": [
+                        18,
+                        18
+                    ]
+                }
+            },
+            {
+                "machine_label": {
+                    "type": "label",
+                    "text": "",
+                    "visible": false,
+                    "size": [
+                        0,
+                        0
+                    ],
+                    "layer": 1
+                }
+            }
+        ]
+    },
+    "main@common.inventory_screen_common": {
+        "$screen_content": "SkybluePanelLib.machine_screen",
+        "$machine_content": "AdvMachinesFreezerUI_elite.content",
+        "$panel_size": [
+            178,
+            184
+        ],
+        "$content_size": [
+            164,
+            72
+        ],
+        "$title_text": "冷冻机",
+        "$has_tabs": true,
+        "$has_upgrades": true,
+        "$show_led": true,
+        "$upgrade_slot0": 3,
+        "$upgrade_slot1": 4,
+        "$upgrade_slot2": 5,
+        "$upgrade_slot3": 6
+    },
+    "namespace": "AdvMachinesFreezerUI_elite"
+}

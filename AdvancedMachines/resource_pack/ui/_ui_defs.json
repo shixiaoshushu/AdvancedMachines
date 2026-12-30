@@ -1,0 +1,32 @@
+{
+    "ui_defs": [
+        "ui/AdvMachinesAlloyFurnaceUI_advanced.json",
+        "ui/AdvMachinesAlloyFurnaceUI_elite.json",
+        "ui/AdvMachinesAlloyFurnaceUI_specialized.json",
+        "ui/AdvMachinesCompressorUI_advanced.json",
+        "ui/AdvMachinesCompressorUI_elite.json",
+        "ui/AdvMachinesCompressorUI_specialized.json",
+        "ui/AdvMachinesFluidCondenserUI_advanced.json",
+        "ui/AdvMachinesFluidCondenserUI_elite.json",
+        "ui/AdvMachinesFluidCondenserUI_specialized.json",
+        "ui/AdvMachinesFreezerUI_advanced.json",
+        "ui/AdvMachinesFreezerUI_elite.json",
+        "ui/AdvMachinesFreezerUI_specialized.json",
+        "ui/AdvMachinesMaceratorUI_advanced.json",
+        "ui/AdvMachinesMaceratorUI_elite.json",
+        "ui/AdvMachinesMaceratorUI_specialized.json",
+        "ui/AdvMachinesMagmaCentrifugeUI_advanced.json",
+        "ui/AdvMachinesMagmaCentrifugeUI_elite.json",
+        "ui/AdvMachinesMagmaCentrifugeUI_specialized.json",
+        "ui/AdvMachinesMagmaFurnaceUI_advanced.json",
+        "ui/AdvMachinesMagmaFurnaceUI_elite.json",
+        "ui/AdvMachinesMagmaFurnaceUI_specialized.json",
+        "ui/AdvMachinesRedstoneFurnaceUI_advanced.json",
+        "ui/AdvMachinesRedstoneFurnaceUI_elite.json",
+        "ui/AdvMachinesRedstoneFurnaceUI_specialized.json",
+        "ui/AdvMachinesAlloyFurnaceUI.json",
+        "ui/AdvMachinesCapacitorBankUI.json",
+        "ui/AdvMachinesCapacitorBankInputUI.json",
+        "ui/AdvMachinesCapacitorBankOutputUI.json"
+    ]
+}

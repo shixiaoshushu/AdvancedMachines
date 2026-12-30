@@ -1,0 +1,32 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "advmachines:upgrade_core_singularity_craft"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        },
+        "ingredients": [
+            {
+                "item": "advmachines:upgrade_core_elite"
+            },
+            {
+                "item": "skybluetech:skyblue_core"
+            },
+            {
+                "item": "skybluetech:ultraheatinum_ingot"
+            },
+            {
+                "item": "skybluetech:control_circuit_professional"
+            }
+        ],
+        "result": {
+            "item": "advmachines:upgrade_core_singularity",
+            "count": 1
+        }
+    }
+}

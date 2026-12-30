@@ -1,0 +1,384 @@
+{
+    "resource_pack_name": "advmachines",
+    "texture_name": "atlas.terrain",
+    "texture_data": {
+        "advmachines:macerator_advanced_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_advanced_front"
+        },
+        "advmachines:macerator_advanced_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_advanced_side"
+        },
+        "advmachines:macerator_advanced_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_advanced_top"
+        },
+        "advmachines:macerator_advanced_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_advanced_bottom"
+        },
+        "advmachines:macerator_elite_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_elite_front"
+        },
+        "advmachines:macerator_elite_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_elite_side"
+        },
+        "advmachines:macerator_elite_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_elite_top"
+        },
+        "advmachines:macerator_elite_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_elite_bottom"
+        },
+        "advmachines:macerator_specialized_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_specialized_front"
+        },
+        "advmachines:macerator_specialized_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_specialized_side"
+        },
+        "advmachines:macerator_specialized_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_specialized_top"
+        },
+        "advmachines:macerator_specialized_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_macerator_specialized_bottom"
+        },
+        "advmachines:alloy_furnace_advanced_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_advanced_front"
+        },
+        "advmachines:alloy_furnace_advanced_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_advanced_side"
+        },
+        "advmachines:alloy_furnace_advanced_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_advanced_top"
+        },
+        "advmachines:alloy_furnace_advanced_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_advanced_bottom"
+        },
+        "advmachines:alloy_furnace_elite_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_elite_front"
+        },
+        "advmachines:alloy_furnace_elite_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_elite_side"
+        },
+        "advmachines:alloy_furnace_elite_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_elite_top"
+        },
+        "advmachines:alloy_furnace_elite_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_elite_bottom"
+        },
+        "advmachines:alloy_furnace_specialized_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_specialized_front"
+        },
+        "advmachines:alloy_furnace_specialized_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_specialized_side"
+        },
+        "advmachines:alloy_furnace_specialized_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_specialized_top"
+        },
+        "advmachines:alloy_furnace_specialized_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_alloy_furnace_specialized_bottom"
+        },
+        "advmachines:redstone_furnace_advanced_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_advanced_front"
+        },
+        "advmachines:redstone_furnace_advanced_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_advanced_side"
+        },
+        "advmachines:redstone_furnace_advanced_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_advanced_top"
+        },
+        "advmachines:redstone_furnace_advanced_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_advanced_bottom"
+        },
+        "advmachines:redstone_furnace_elite_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_elite_front"
+        },
+        "advmachines:redstone_furnace_elite_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_elite_side"
+        },
+        "advmachines:redstone_furnace_elite_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_elite_top"
+        },
+        "advmachines:redstone_furnace_elite_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_elite_bottom"
+        },
+        "advmachines:redstone_furnace_specialized_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_specialized_front"
+        },
+        "advmachines:redstone_furnace_specialized_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_specialized_side"
+        },
+        "advmachines:redstone_furnace_specialized_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_specialized_top"
+        },
+        "advmachines:redstone_furnace_specialized_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_redstone_furnace_specialized_bottom"
+        },
+        "advmachines:magma_furnace_advanced_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_advanced_front"
+        },
+        "advmachines:magma_furnace_advanced_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_advanced_side"
+        },
+        "advmachines:magma_furnace_advanced_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_advanced_top"
+        },
+        "advmachines:magma_furnace_advanced_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_advanced_bottom"
+        },
+        "advmachines:magma_furnace_elite_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_elite_front"
+        },
+        "advmachines:magma_furnace_elite_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_elite_side"
+        },
+        "advmachines:magma_furnace_elite_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_elite_top"
+        },
+        "advmachines:magma_furnace_elite_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_elite_bottom"
+        },
+        "advmachines:magma_furnace_specialized_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_specialized_front"
+        },
+        "advmachines:magma_furnace_specialized_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_specialized_side"
+        },
+        "advmachines:magma_furnace_specialized_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_specialized_top"
+        },
+        "advmachines:magma_furnace_specialized_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_furnace_specialized_bottom"
+        },
+        "advmachines:freezer_advanced_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_advanced_front"
+        },
+        "advmachines:freezer_advanced_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_advanced_side"
+        },
+        "advmachines:freezer_advanced_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_advanced_top"
+        },
+        "advmachines:freezer_advanced_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_advanced_bottom"
+        },
+        "advmachines:freezer_elite_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_elite_front"
+        },
+        "advmachines:freezer_elite_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_elite_side"
+        },
+        "advmachines:freezer_elite_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_elite_top"
+        },
+        "advmachines:freezer_elite_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_elite_bottom"
+        },
+        "advmachines:freezer_specialized_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_specialized_front"
+        },
+        "advmachines:freezer_specialized_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_specialized_side"
+        },
+        "advmachines:freezer_specialized_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_specialized_top"
+        },
+        "advmachines:freezer_specialized_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_freezer_specialized_bottom"
+        },
+        "advmachines:line_frame_presser_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_frame_presser_front"
+        },
+        "advmachines:line_frame_presser_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_frame_presser_side"
+        },
+        "advmachines:line_frame_presser_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_frame_presser_top"
+        },
+        "advmachines:line_frame_presser_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_frame_presser_bottom"
+        },
+        "advmachines:line_alloy_infuser_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_alloy_infuser_front"
+        },
+        "advmachines:line_alloy_infuser_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_alloy_infuser_side"
+        },
+        "advmachines:line_alloy_infuser_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_alloy_infuser_top"
+        },
+        "advmachines:line_alloy_infuser_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_alloy_infuser_bottom"
+        },
+        "advmachines:line_precision_etcher_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_precision_etcher_front"
+        },
+        "advmachines:line_precision_etcher_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_precision_etcher_side"
+        },
+        "advmachines:line_precision_etcher_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_precision_etcher_top"
+        },
+        "advmachines:line_precision_etcher_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_precision_etcher_bottom"
+        },
+        "advmachines:line_singularity_compressor_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_singularity_compressor_front"
+        },
+        "advmachines:line_singularity_compressor_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_singularity_compressor_side"
+        },
+        "advmachines:line_singularity_compressor_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_singularity_compressor_top"
+        },
+        "advmachines:line_singularity_compressor_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_singularity_compressor_bottom"
+        },
+        "advmachines:line_quantum_assembler_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_quantum_assembler_front"
+        },
+        "advmachines:line_quantum_assembler_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_quantum_assembler_side"
+        },
+        "advmachines:line_quantum_assembler_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_quantum_assembler_top"
+        },
+        "advmachines:line_quantum_assembler_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_line_quantum_assembler_bottom"
+        },
+        "advmachines:energy_cube_advanced": {
+            "textures": "textures/models/energy_cube/advmachines_energy_cube_advanced_texture"
+        },
+        "advmachines:energy_cube_elite": {
+            "textures": "textures/models/energy_cube/advmachines_energy_cube_elite_texture"
+        },
+        "advmachines:energy_cube_specialized": {
+            "textures": "textures/models/energy_cube/advmachines_energy_cube_specialized_texture"
+        },
+        "advmachines:capacitor_bank_frame": {
+            "textures": "textures/blocks/multiblock/capacitor_bank/capacitor_bank_frame"
+        },
+        "advmachines:capacitor_bank_frame_edgeless": {
+            "textures": "textures/blocks/multiblock/capacitor_bank/capacitor_bank_frame_edgeless"
+        },
+        "advmachines:capacitor_bank_controller_side": {
+            "textures": "textures/blocks/multiblock/capacitor_bank/capacitor_bank_controller_side"
+        },
+        "advmachines:capacitor_bank_controller_front": {
+            "textures": "textures/blocks/multiblock/capacitor_bank/capacitor_bank_controller_front"
+        },
+        "advmachines:capacitor_bank_controller_front_active": {
+            "textures": "textures/blocks/multiblock/capacitor_bank/capacitor_bank_controller_front_active"
+        },
+        "advmachines:capacitor_bank_energy_input_interface": {
+            "textures": "textures/blocks/multiblock/capacitor_bank/capacitor_bank_energy_input_interface"
+        },
+        "advmachines:capacitor_bank_energy_output_interface": {
+            "textures": "textures/blocks/multiblock/capacitor_bank/capacitor_bank_energy_output_interface"
+        },
+        "advmachines:fluid_condenser_advanced_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_advanced_front"
+        },
+        "advmachines:fluid_condenser_advanced_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_advanced_side"
+        },
+        "advmachines:fluid_condenser_advanced_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_advanced_top"
+        },
+        "advmachines:fluid_condenser_advanced_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_advanced_bottom"
+        },
+        "advmachines:compressor_advanced_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_advanced_front"
+        },
+        "advmachines:compressor_advanced_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_advanced_side"
+        },
+        "advmachines:compressor_advanced_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_advanced_top"
+        },
+        "advmachines:compressor_advanced_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_advanced_bottom"
+        },
+        "advmachines:magma_centrifuge_advanced_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_advanced_front"
+        },
+        "advmachines:magma_centrifuge_advanced_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_advanced_side"
+        },
+        "advmachines:magma_centrifuge_advanced_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_advanced_top"
+        },
+        "advmachines:magma_centrifuge_advanced_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_advanced_bottom"
+        },
+        "advmachines:fluid_condenser_elite_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_elite_front"
+        },
+        "advmachines:fluid_condenser_elite_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_elite_side"
+        },
+        "advmachines:fluid_condenser_elite_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_elite_top"
+        },
+        "advmachines:fluid_condenser_elite_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_elite_bottom"
+        },
+        "advmachines:fluid_condenser_specialized_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_specialized_front"
+        },
+        "advmachines:fluid_condenser_specialized_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_specialized_side"
+        },
+        "advmachines:fluid_condenser_specialized_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_specialized_top"
+        },
+        "advmachines:fluid_condenser_specialized_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_fluid_condenser_specialized_bottom"
+        },
+        "advmachines:compressor_elite_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_elite_front"
+        },
+        "advmachines:compressor_elite_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_elite_side"
+        },
+        "advmachines:compressor_elite_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_elite_top"
+        },
+        "advmachines:compressor_elite_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_elite_bottom"
+        },
+        "advmachines:compressor_specialized_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_specialized_front"
+        },
+        "advmachines:compressor_specialized_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_specialized_side"
+        },
+        "advmachines:compressor_specialized_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_specialized_top"
+        },
+        "advmachines:compressor_specialized_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_compressor_specialized_bottom"
+        },
+        "advmachines:magma_centrifuge_elite_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_elite_front"
+        },
+        "advmachines:magma_centrifuge_elite_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_elite_side"
+        },
+        "advmachines:magma_centrifuge_elite_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_elite_top"
+        },
+        "advmachines:magma_centrifuge_elite_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_elite_bottom"
+        },
+        "advmachines:magma_centrifuge_specialized_front": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_specialized_front"
+        },
+        "advmachines:magma_centrifuge_specialized_side": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_specialized_side"
+        },
+        "advmachines:magma_centrifuge_specialized_top": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_specialized_top"
+        },
+        "advmachines:magma_centrifuge_specialized_bottom": {
+            "textures": "textures/blocks/machinery_tiered/advmachines_magma_centrifuge_specialized_bottom"
+        }
+    }
+}

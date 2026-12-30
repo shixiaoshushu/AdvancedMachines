@@ -1,0 +1,43 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "advmachines:capacitor_bank_io_output_craft"
+        },
+        "key": {
+            "F": {
+                "item": "advmachines:capacitor_bank_frame"
+            },
+            "S": {
+                "item": "skybluetech:steel_plate"
+            },
+            "C": {
+                "item": "advmachines:capacitor_cell"
+            },
+            "P": {
+                "item": "skybluetech:control_circuit_professional"
+            },
+            "E": {
+                "item": "advmachines:energy_conduit"
+            },
+            "R": {
+                "item": "advmachines:resonance_core"
+            }
+        },
+        "pattern": [
+            "FSF",
+            "CPC",
+            "ERE"
+        ],
+        "result": {
+            "item": "advmachines:capacitor_bank_io_output",
+            "count": 1
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "format_version": 1,
+    "header": {
+        "name": "AdvancedMachinesResourcePack",
+        "description": "AdvancedMachines 资源包",
+        "uuid": "123dbb95-ef29-41a4-ab57-00e01a9d7cd1",
+        "version": [0, 0, 1],
+        "min_engine_version": [1, 18, 0]
+    },
+    "modules": [
+        {
+            "type": "resources",
+            "uuid": "b737b628-a791-427f-82a8-1de841a40c8e",
+            "version": [0, 0, 1]
+        }
+    ]
+}

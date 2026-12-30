@@ -1,0 +1,25 @@
+{
+    "advmachines:capacitor_bank_frame": {
+        "sound": "stone",
+        "textures": "advmachines:capacitor_bank_frame"
+    },
+    "advmachines:capacitor_bank_io_input": {
+        "sound": "stone",
+        "textures": "advmachines:capacitor_bank_energy_input_interface"
+    },
+    "advmachines:capacitor_bank_io_output": {
+        "sound": "stone",
+        "textures": "advmachines:capacitor_bank_energy_output_interface"
+    },
+    "advmachines:capacitor_bank_controller": {
+        "sound": "stone",
+        "textures": {
+            "down": "advmachines:capacitor_bank_controller_side",
+            "up": "advmachines:capacitor_bank_controller_side",
+            "north": "advmachines:capacitor_bank_controller_side",
+            "south": "advmachines:capacitor_bank_controller_front",
+            "west": "advmachines:capacitor_bank_controller_side",
+            "east": "advmachines:capacitor_bank_controller_side"
+        }
+    }
+}

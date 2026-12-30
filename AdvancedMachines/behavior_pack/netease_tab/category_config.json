@@ -1,0 +1,9 @@
+{
+    "category": [
+        {
+            "icon": "textures/icon/advmachines_icon",
+            "labelText": "itemCategory.name.advmachines",
+            "name": "advmachines"
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "resource_pack_name": "advmachines",
+    "texture_name": "atlas.items",
+    "texture_data": {
+        "advmachines:upgrade_frame": {
+            "textures": "textures/items/advmachines/advmachines_upgrade_frame"
+        },
+        "advmachines:upgrade_frame_infused": {
+            "textures": "textures/items/advmachines/advmachines_upgrade_frame_infused"
+        },
+        "advmachines:upgrade_core_elite": {
+            "textures": "textures/items/advmachines/advmachines_upgrade_core_elite"
+        },
+        "advmachines:upgrade_core_singularity": {
+            "textures": "textures/items/advmachines/advmachines_upgrade_core_singularity"
+        },
+        "advmachines:upgrade_module": {
+            "textures": "textures/items/advmachines/advmachines_upgrade_module"
+        },
+        "advmachines:energy_conduit": {
+            "textures": "textures/items/advmachines/advmachines_energy_conduit"
+        },
+        "advmachines:capacitor_cell": {
+            "textures": "textures/items/advmachines/advmachines_capacitor_cell"
+        },
+        "advmachines:resonance_core": {
+            "textures": "textures/items/advmachines/advmachines_resonance_core"
+        },
+        "advmachines:flux_stabilizer": {
+            "textures": "textures/items/advmachines/advmachines_flux_stabilizer"
+        }
+    }
+}

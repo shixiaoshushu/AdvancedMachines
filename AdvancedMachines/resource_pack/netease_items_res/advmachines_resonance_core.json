@@ -1,0 +1,11 @@
+{
+    "format_version": "1.10",
+    "minecraft:item": {
+        "components": {
+            "minecraft:icon": "advmachines:resonance_core"
+        },
+        "description": {
+            "identifier": "advmachines:resonance_core"
+        }
+    }
+}

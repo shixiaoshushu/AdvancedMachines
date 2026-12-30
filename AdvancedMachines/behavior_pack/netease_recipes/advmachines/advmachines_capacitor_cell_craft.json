@@ -1,0 +1,35 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "advmachines:capacitor_cell_craft"
+        },
+        "ingredients": [
+            {
+                "item": "advmachines:energy_conduit"
+            },
+            {
+                "item": "advmachines:energy_conduit"
+            },
+            {
+                "item": "advmachines:energy_conduit"
+            },
+            {
+                "item": "minecraft:redstone_block"
+            },
+            {
+                "item": "skybluetech:steel_plate"
+            }
+        ],
+        "result": {
+            "item": "advmachines:capacitor_cell",
+            "count": 2
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        }
+    }
+}

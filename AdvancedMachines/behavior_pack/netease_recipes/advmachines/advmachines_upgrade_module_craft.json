@@ -1,0 +1,34 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "advmachines:upgrade_module_craft"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        },
+        "key": {
+            "P": {
+                "item": "skybluetech:platinum_ingot"
+            },
+            "L": {
+                "item": "skybluetech:light_skyblue_ingot"
+            },
+            "S": {
+                "item": "skybluetech:skyblue_core"
+            }
+        },
+        "pattern": [
+            "PLP",
+            "LSL",
+            "PLP"
+        ],
+        "result": {
+            "item": "advmachines:upgrade_module",
+            "count": 2
+        }
+    }
+}

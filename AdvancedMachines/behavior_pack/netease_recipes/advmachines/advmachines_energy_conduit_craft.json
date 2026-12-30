@@ -1,0 +1,35 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "advmachines:energy_conduit_craft"
+        },
+        "ingredients": [
+            {
+                "item": "skybluetech:steel_ingot"
+            },
+            {
+                "item": "skybluetech:steel_ingot"
+            },
+            {
+                "item": "minecraft:copper_ingot"
+            },
+            {
+                "item": "minecraft:copper_ingot"
+            },
+            {
+                "item": "skybluetech:gold_plate"
+            }
+        ],
+        "result": {
+            "item": "advmachines:energy_conduit",
+            "count": 4
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        }
+    }
+}

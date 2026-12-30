@@ -1,0 +1,29 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "advmachines:upgrade_frame_infused_craft"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        },
+        "ingredients": [
+            {
+                "item": "advmachines:upgrade_frame"
+            },
+            {
+                "item": "skybluetech:redstoneflux_core"
+            },
+            {
+                "item": "skybluetech:control_circuit_basic"
+            }
+        ],
+        "result": {
+            "item": "advmachines:upgrade_frame_infused",
+            "count": 1
+        }
+    }
+}

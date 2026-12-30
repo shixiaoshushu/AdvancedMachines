@@ -1,0 +1,241 @@
+{
+    "content": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "controls": [
+            {
+                "battery_icon": {
+                    "type": "panel",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        42.0,
+                        22.0
+                    ],
+                    "size": [
+                        96.0,
+                        36.0
+                    ],
+                    "layer": 1,
+                    "controls": [
+                        {
+                            "bg": {
+                                "type": "image",
+                                "layer": 1,
+                                "texture": "textures/ui/skybluetech/battery_big_img"
+                            }
+                        },
+                        {
+                            "mask": {
+                                "type": "image",
+                                "layer": 1,
+                                "texture": "textures/ui/skybluetech/battery_big_mask"
+                            }
+                        },
+                        {
+                            "energy_label": {
+                                "type": "label",
+                                "offset": [
+                                    -4.0,
+                                    0.0
+                                ],
+                                "size": [
+                                    "default",
+                                    18.0
+                                ],
+                                "layer": 4,
+                                "font_scale_factor": 1.0,
+                                "font_size": "large",
+                                "font_type": "MinecraftTen",
+                                "text": "0.0%%",
+                                "text_alignment": "center"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "total_power": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        15.0,
+                        60.0
+                    ],
+                    "size": [
+                        150.0,
+                        12.0
+                    ],
+                    "color": [
+                        0.2588235294117647,
+                        0.2588235294117647,
+                        0.2588235294117647
+                    ],
+                    "font_type": "default",
+                    "text": "0.00 RF / 0.00 RF",
+                    "text_alignment": "center"
+                }
+            },
+            {
+                "info_bg@SkybluePanelLib.info_panel": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        9.0,
+                        74.0
+                    ],
+                    "size": [
+                        162.0,
+                        52.0
+                    ]
+                }
+            },
+            {
+                "frames_label": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        15.0,
+                        76.0
+                    ],
+                    "size": [
+                        150.0,
+                        12.0
+                    ],
+                    "font_type": "default",
+                    "color": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "text": "框架 0",
+                    "text_alignment": "center",
+                    "layer": 2
+                }
+            },
+            {
+                "output_label": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        15.0,
+                        88.0
+                    ],
+                    "size": [
+                        150.0,
+                        12.0
+                    ],
+                    "font_type": "default",
+                    "color": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "text": "总输出 0/t",
+                    "text_alignment": "center",
+                    "layer": 2
+                }
+            },
+            {
+                "input_label": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        15.0,
+                        100.0
+                    ],
+                    "size": [
+                        150.0,
+                        12.0
+                    ],
+                    "font_type": "default",
+                    "color": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "text": "总输入 0/t",
+                    "text_alignment": "center",
+                    "layer": 2
+                }
+            },
+            {
+                "net_label": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        15.0,
+                        112.0
+                    ],
+                    "size": [
+                        150.0,
+                        12.0
+                    ],
+                    "font_type": "default",
+                    "color": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "text": "账目 0/t",
+                    "text_alignment": "center",
+                    "layer": 2
+                }
+            },
+            {
+                "structure_not_finished_tip@SkybluePanelLib.structure_not_finished_tip": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        7.0,
+                        17.0
+                    ],
+                    "visible": false,
+                    "size": [
+                        166.0,
+                        110.0
+                    ]
+                }
+            },
+            {
+                "machine_label": {
+                    "type": "label",
+                    "size": [
+                        0,
+                        0
+                    ],
+                    "layer": 1,
+                    "visible": false,
+                    "text": ""
+                }
+            }
+        ]
+    },
+    "main@common.inventory_screen_common": {
+        "$screen_content": "SkybluePanelLib.machine_screen",
+        "$machine_content": "AdvMachinesCapacitorBankUI.content",
+        "$panel_size": [
+            180,
+            224
+        ],
+        "$content_size": [
+            166,
+            110
+        ],
+        "$title_text": "电容库",
+        "$has_tabs": false,
+        "$has_upgrades": false,
+        "$show_led": true
+    },
+    "namespace": "AdvMachinesCapacitorBankUI"
+}

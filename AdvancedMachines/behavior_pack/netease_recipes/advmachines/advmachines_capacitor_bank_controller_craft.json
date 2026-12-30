@@ -1,0 +1,40 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "advmachines:capacitor_bank_controller_craft"
+        },
+        "key": {
+            "F": {
+                "item": "advmachines:capacitor_bank_frame"
+            },
+            "D": {
+                "item": "skybluetech:skyblue_core"
+            },
+            "P": {
+                "item": "skybluetech:control_circuit_professional"
+            },
+            "R": {
+                "item": "advmachines:resonance_core"
+            },
+            "E": {
+                "item": "advmachines:energy_conduit"
+            }
+        },
+        "pattern": [
+            "FDF",
+            "PRP",
+            "EFE"
+        ],
+        "result": {
+            "item": "advmachines:capacitor_bank_controller",
+            "count": 1
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        }
+    }
+}

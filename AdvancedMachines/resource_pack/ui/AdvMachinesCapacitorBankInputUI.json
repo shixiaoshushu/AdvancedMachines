@@ -1,0 +1,185 @@
+{
+    "content": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "controls": [
+            {
+                "battery_icon": {
+                    "type": "panel",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        8.0,
+                        20.0
+                    ],
+                    "size": [
+                        88.0,
+                        33.0
+                    ],
+                    "layer": 1,
+                    "controls": [
+                        {
+                            "bg": {
+                                "type": "image",
+                                "layer": 1,
+                                "texture": "textures/ui/skybluetech/battery_big_img"
+                            }
+                        },
+                        {
+                            "mask": {
+                                "type": "image",
+                                "layer": 1,
+                                "texture": "textures/ui/skybluetech/battery_big_mask"
+                            }
+                        },
+                        {
+                            "energy_label": {
+                                "type": "label",
+                                "offset": [
+                                    -4.0,
+                                    0.0
+                                ],
+                                "size": [
+                                    "default",
+                                    18.0
+                                ],
+                                "layer": 4,
+                                "font_scale_factor": 1.1,
+                                "font_size": "large",
+                                "font_type": "MinecraftTen",
+                                "text": "0.0%%",
+                                "text_alignment": "center"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "total_power": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        8.0,
+                        55.0
+                    ],
+                    "size": [
+                        96.0,
+                        12.0
+                    ],
+                    "color": [
+                        0.2588235294117647,
+                        0.2588235294117647,
+                        0.2588235294117647
+                    ],
+                    "font_type": "default",
+                    "text": "0.00 RF / 0.00 RF",
+                    "text_alignment": "left"
+                }
+            },
+            {
+                "input_tip": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        86.0,
+                        27.0
+                    ],
+                    "size": [
+                        54.0,
+                        12.0
+                    ],
+                    "color": [
+                        0.2588235294117647,
+                        0.2588235294117647,
+                        0.2588235294117647
+                    ],
+                    "font_type": "default",
+                    "text": "允许输入",
+                    "text_alignment": "center"
+                }
+            },
+            {
+                "input_switch@common_toggles.switch_toggle_collection": {
+                    "type": "panel",
+                    "$checked_locked_texture": "textures/ui/skybluetech/simple_switch_on",
+                    "$default_texture": "textures/ui/skybluetech/simple_switch_off",
+                    "$hover_texture": "textures/ui/skybluetech/simple_switch_on",
+                    "$pressed_no_hover_texture": "textures/ui/skybluetech/simple_switch_on",
+                    "$pressed_texture": "textures/ui/skybluetech/simple_switch_off",
+                    "$toggle_name": "#AdvMachinesCapacitorBankInputUI.input_switch",
+                    "$toggle_state_binding_name": "#netease_editor_template_namespace.toggle_state",
+                    "$unchecked_locked_texture": "textures/ui/skybluetech/simple_switch_off",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        143.0,
+                        21.0
+                    ],
+                    "size": [
+                        25.0,
+                        25.0
+                    ],
+                    "layer": 1,
+                    "bindings": [
+                        {
+                            "binding_type": "collection_details",
+                            "binding_collection_name": "",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "structure_not_finished_tip@SkybluePanelLib.structure_not_finished_tip": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        7.0,
+                        17.0
+                    ],
+                    "visible": false,
+                    "size": [
+                        166.0,
+                        88.0
+                    ]
+                }
+            },
+            {
+                "machine_label": {
+                    "type": "label",
+                    "size": [
+                        0,
+                        0
+                    ],
+                    "layer": 1,
+                    "visible": false,
+                    "text": ""
+                }
+            }
+        ]
+    },
+    "main@common.inventory_screen_common": {
+        "$screen_content": "SkybluePanelLib.machine_screen",
+        "$machine_content": "AdvMachinesCapacitorBankInputUI.content",
+        "$panel_size": [
+            180,
+            202
+        ],
+        "$content_size": [
+            166,
+            88
+        ],
+        "$title_text": "电容库电力输入口",
+        "$has_tabs": false,
+        "$has_upgrades": false,
+        "$show_led": true
+    },
+    "namespace": "AdvMachinesCapacitorBankInputUI"
+}

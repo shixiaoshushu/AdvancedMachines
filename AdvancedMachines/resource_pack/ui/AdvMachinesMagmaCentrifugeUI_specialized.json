@@ -1,0 +1,304 @@
+{
+    "content": {
+        "type": "panel",
+        "controls": [
+            {
+                "power_bar@SkybluePanelLib.energy_meter": {
+                    "layer": 1,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        7,
+                        17
+                    ],
+                    "size": [
+                        12,
+                        72
+                    ]
+                }
+            },
+            {
+                "ring_energy@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        7,
+                        17
+                    ],
+                    "size": [
+                        12,
+                        72
+                    ]
+                }
+            },
+            {
+                "left_fluid@SkybluePanelLib.fluid_tank": {
+                    "layer": 1,
+                    "$tank_ticks": "textures/ui/skybluetech/slot_visual/tank_ticks_70",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        23,
+                        17
+                    ],
+                    "size": [
+                        18,
+                        72
+                    ]
+                }
+            },
+            {
+                "ring_tin_left_fluid@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        23,
+                        17
+                    ],
+                    "size": [
+                        18,
+                        72
+                    ]
+                }
+            },
+            {
+                "progress@SkybluePanelLib.progress_inset_magma": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        40,
+                        42
+                    ]
+                }
+            },
+            {
+                "recipe_check_btn@SkybluePanelLib.recipe_overlay_btn": {
+                    "layer": 9,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        41,
+                        43
+                    ],
+                    "size": [
+                        102,
+                        20
+                    ]
+                }
+            },
+            {
+                "right_fluid1@SkybluePanelLib.fluid_tank": {
+                    "layer": 1,
+                    "$tank_ticks": "textures/ui/skybluetech/slot_visual/tank_ticks_24",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        84,
+                        17
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "ring_tout_right_fluid1@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        84,
+                        17
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "right_fluid2@SkybluePanelLib.fluid_tank": {
+                    "layer": 1,
+                    "$tank_ticks": "textures/ui/skybluetech/slot_visual/tank_ticks_24",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        108,
+                        17
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "ring_tout_right_fluid2@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        108,
+                        17
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "right_fluid3@SkybluePanelLib.fluid_tank": {
+                    "layer": 1,
+                    "$tank_ticks": "textures/ui/skybluetech/slot_visual/tank_ticks_24",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        131,
+                        17
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "ring_tout_right_fluid3@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        131,
+                        17
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "right_fluid4@SkybluePanelLib.fluid_tank": {
+                    "layer": 1,
+                    "$tank_ticks": "textures/ui/skybluetech/slot_visual/tank_ticks_24",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        84,
+                        63
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "ring_tout_right_fluid4@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        84,
+                        63
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "right_fluid5@SkybluePanelLib.fluid_tank": {
+                    "layer": 1,
+                    "$tank_ticks": "textures/ui/skybluetech/slot_visual/tank_ticks_24",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        108,
+                        63
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "ring_tout_right_fluid5@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        108,
+                        63
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "right_fluid6@SkybluePanelLib.fluid_tank": {
+                    "layer": 1,
+                    "$tank_ticks": "textures/ui/skybluetech/slot_visual/tank_ticks_24",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        131,
+                        63
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "ring_tout_right_fluid6@SkybluePanelLib.status_ring": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        131,
+                        63
+                    ],
+                    "size": [
+                        18,
+                        26
+                    ]
+                }
+            },
+            {
+                "machine_label": {
+                    "type": "label",
+                    "text": "",
+                    "visible": false,
+                    "size": [
+                        0,
+                        0
+                    ],
+                    "layer": 1
+                }
+            }
+        ]
+    },
+    "main@common.inventory_screen_common": {
+        "$screen_content": "SkybluePanelLib.machine_screen",
+        "$machine_content": "AdvMachinesMagmaCentrifugeUI_specialized.content",
+        "$panel_size": [
+            176,
+            184
+        ],
+        "$content_size": [
+            162,
+            72
+        ],
+        "$title_text": "高热流体离心机",
+        "$has_tabs": true,
+        "$has_upgrades": true,
+        "$show_led": true,
+        "$upgrade_slot0": 0,
+        "$upgrade_slot1": 1,
+        "$upgrade_slot2": 2,
+        "$upgrade_slot3": 3
+    },
+    "namespace": "AdvMachinesMagmaCentrifugeUI_specialized"
+}

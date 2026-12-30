@@ -1,0 +1,91 @@
+{
+    "groups": [
+        {
+            "group_name": "itemGroup.advmachines.capacitor_bank",
+            "icon": "advmachines:capacitor_bank_controller",
+            "list": [
+                "advmachines:capacitor_bank_controller",
+                "advmachines:capacitor_bank_frame",
+                "advmachines:capacitor_bank_io_input",
+                "advmachines:capacitor_bank_io_output"
+            ]
+        },
+        {
+            "group_name": "itemGroup.advmachines.energy",
+            "icon": "advmachines:energy_cube_specialized",
+            "list": [
+                "advmachines:energy_cube_specialized",
+                "advmachines:energy_cube_elite",
+                "advmachines:energy_cube_advanced",
+                "advmachines:energy_conduit",
+                "advmachines:capacitor_cell",
+                "advmachines:resonance_core",
+                "advmachines:flux_stabilizer"
+            ]
+        },
+        {
+            "group_name": "itemGroup.advmachines.advanced",
+            "icon": "advmachines:macerator_advanced",
+            "list": [
+                "advmachines:macerator_advanced",
+                "advmachines:alloy_furnace_advanced",
+                "advmachines:redstone_furnace_advanced",
+                "advmachines:magma_furnace_advanced",
+                "advmachines:freezer_advanced",
+                "advmachines:fluid_condenser_advanced",
+                "advmachines:compressor_advanced",
+                "advmachines:magma_centrifuge_advanced"
+            ]
+        },
+        {
+            "group_name": "itemGroup.advmachines.elite",
+            "icon": "advmachines:macerator_elite",
+            "list": [
+                "advmachines:macerator_elite",
+                "advmachines:alloy_furnace_elite",
+                "advmachines:redstone_furnace_elite",
+                "advmachines:magma_furnace_elite",
+                "advmachines:freezer_elite",
+                "advmachines:fluid_condenser_elite",
+                "advmachines:compressor_elite",
+                "advmachines:magma_centrifuge_elite"
+            ]
+        },
+        {
+            "group_name": "itemGroup.advmachines.specialized",
+            "icon": "advmachines:macerator_specialized",
+            "list": [
+                "advmachines:macerator_specialized",
+                "advmachines:alloy_furnace_specialized",
+                "advmachines:redstone_furnace_specialized",
+                "advmachines:magma_furnace_specialized",
+                "advmachines:freezer_specialized",
+                "advmachines:fluid_condenser_specialized",
+                "advmachines:compressor_specialized",
+                "advmachines:magma_centrifuge_specialized"
+            ]
+        },
+        {
+            "group_name": "itemGroup.advmachines.line",
+            "icon": "advmachines:line_frame_presser",
+            "list": [
+                "advmachines:line_frame_presser",
+                "advmachines:line_alloy_infuser",
+                "advmachines:line_precision_etcher",
+                "advmachines:line_singularity_compressor",
+                "advmachines:line_quantum_assembler"
+            ]
+        },
+        {
+            "group_name": "itemGroup.advmachines.components",
+            "icon": "advmachines:upgrade_module",
+            "list": [
+                "advmachines:upgrade_frame",
+                "advmachines:upgrade_frame_infused",
+                "advmachines:upgrade_core_elite",
+                "advmachines:upgrade_core_singularity",
+                "advmachines:upgrade_module"
+            ]
+        }
+    ]
+}

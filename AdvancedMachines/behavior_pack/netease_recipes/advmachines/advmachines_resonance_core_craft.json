@@ -1,0 +1,44 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "advmachines:resonance_core_craft"
+        },
+        "ingredients": [
+            {
+                "item": "advmachines:capacitor_cell"
+            },
+            {
+                "item": "advmachines:capacitor_cell"
+            },
+            {
+                "item": "minecraft:diamond"
+            },
+            {
+                "item": "minecraft:diamond"
+            },
+            {
+                "item": "skybluetech:gold_plate"
+            },
+            {
+                "item": "skybluetech:gold_plate"
+            },
+            {
+                "item": "advmachines:energy_conduit"
+            },
+            {
+                "item": "advmachines:energy_conduit"
+            }
+        ],
+        "result": {
+            "item": "advmachines:resonance_core",
+            "count": 1
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        }
+    }
+}

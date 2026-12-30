@@ -1,0 +1,11 @@
+{
+    "format_version": "1.10",
+    "minecraft:item": {
+        "components": {
+            "minecraft:icon": "advmachines:flux_stabilizer"
+        },
+        "description": {
+            "identifier": "advmachines:flux_stabilizer"
+        }
+    }
+}

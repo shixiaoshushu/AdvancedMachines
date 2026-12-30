@@ -1,0 +1,41 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "advmachines:flux_stabilizer_craft"
+        },
+        "ingredients": [
+            {
+                "item": "advmachines:resonance_core"
+            },
+            {
+                "item": "advmachines:resonance_core"
+            },
+            {
+                "item": "minecraft:netherite_ingot"
+            },
+            {
+                "item": "skybluetech:titanium_plate"
+            },
+            {
+                "item": "skybluetech:titanium_plate"
+            },
+            {
+                "item": "advmachines:energy_conduit"
+            },
+            {
+                "item": "advmachines:energy_conduit"
+            }
+        ],
+        "result": {
+            "item": "advmachines:flux_stabilizer",
+            "count": 1
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        }
+    }
+}

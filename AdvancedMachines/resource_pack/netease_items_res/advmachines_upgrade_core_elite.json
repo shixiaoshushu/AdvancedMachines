@@ -1,0 +1,11 @@
+{
+    "format_version": "1.10",
+    "minecraft:item": {
+        "components": {
+            "minecraft:icon": "advmachines:upgrade_core_elite"
+        },
+        "description": {
+            "identifier": "advmachines:upgrade_core_elite"
+        }
+    }
+}
