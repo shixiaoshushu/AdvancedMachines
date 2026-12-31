@@ -34,6 +34,11 @@ ST_DEF_ENERGY_CUBE = (
 _BasePowerProvider = None
 _K_INPUT_POWER = "st:input_power"
 _K_OUTPUT_POWER = "st:output_power"
+# 新版前置的全局慢速 tick（每 5 刻派发一次）：旧版本没有这个模块，取不到时按空处理。
+_slow_ticking = None
+ST_SERVER_SLOW_TICKING = (
+    "skybluetech_scripts.skybluetech.server.machinery.core.slow_ticking"
+)
 
 _registered = []
 _inited = False
@@ -43,6 +48,16 @@ def _add_power(self, rf):
     # type: (object, int) -> tuple[bool, int]
     if not self.enable_input:
         return False, rf
+    # 新版前置把能量立方改成全局慢速 tick（每 5 刻一次派发）：在途的 5 刻还没结算时，
+    # 如果收电会让"待结算的送出"或容量判断失真，先结清再入账（与前置 AddPower 对齐）。
+    if _slow_ticking is not None:
+        try:
+            pending = _slow_ticking.pending_ticks(self.handler)
+            if pending and (self.store_rf < self.max_output_power * pending
+                            or self.store_rf + rf > self.store_rf_max):
+                self.handler.FlushSlowTicks()
+        except Exception:
+            pass
     # 每 5 tick 线缆取走一次能量，单次上限是功率的 5 倍
     in_rf = min(self.max_input_power * 5, rf)
     overflow = rf - in_rf
@@ -71,17 +86,17 @@ def _get_energy_transfer_limits(self, period_ticks):
     )
 
 
-def _on_ticking(self):
-    """前置同名方法的本档版本：唯一的改动是输出上限读实例属性。"""
+def _transfer_and_sample(self, elapsed_ticks):
+    """推进 elapsed_ticks 刻的输出转移与功率采样（输出上限读实例属性）。"""
     if self.enable_output and self.store_rf > 0 and self._power_output_faces:
-        output_rf = min(int(self.store_rf), self.max_output_power)
+        output_rf = min(int(self.store_rf), self.max_output_power * elapsed_ticks)
         remaining = self._output_nearby(output_rf)[1]
         transferred = output_rf - remaining
         if transferred > 0:
             self.store_rf -= transferred
             self._output_sum += transferred
 
-    self._power_sample_ticks += 1
+    self._power_sample_ticks += elapsed_ticks
     if self._power_sample_ticks < 20:
         return
     self.bdata[_K_INPUT_POWER] = self._input_sum * 1.0 / self._power_sample_ticks
@@ -90,6 +105,27 @@ def _on_ticking(self):
     self._output_sum = 0
     self._power_sample_ticks = 0
     self.CallSync()
+
+
+def _on_ticking(self, elapsed_ticks=1):
+    """前置同名方法的本档版本：输出上限读实例属性，并适配新版慢速 tick。
+
+    旧版前置每 tick 调用一次（无参数 -> elapsed_ticks=1）；
+    新版前置按 5 刻合并派发，传 elapsed_ticks（可能是 5），必须按刻数放大输出，
+    否则吞吐会掉到 1/5；同时必须接受该参数，否则每次回调都会 TypeError。
+    """
+    try:
+        elapsed = int(elapsed_ticks)
+    except Exception:
+        elapsed = 1
+    if elapsed < 1:
+        elapsed = 1
+    while elapsed > 0:
+        step = min(elapsed, 20 - self._power_sample_ticks)
+        if step <= 0:
+            step = 1
+        _transfer_and_sample(self, step)
+        elapsed -= step
 
 
 # 覆盖的键必须是前置 __init__ 里订阅时的属性名，否则订阅的还是父类方法
@@ -116,6 +152,12 @@ def RegisterAll():
     defn = RequireModule(ST_DEF_ENERGY_CUBE)
     _K_INPUT_POWER = defn.K_INPUT_POWER
     _K_OUTPUT_POWER = defn.K_OUTPUT_POWER
+
+    global _slow_ticking
+    try:
+        _slow_ticking = RequireModule(ST_SERVER_SLOW_TICKING)
+    except Exception:
+        _slow_ticking = None
 
     for tier, cn, capacity, power in TIERS:
         attrs = {

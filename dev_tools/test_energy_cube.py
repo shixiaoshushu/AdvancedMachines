@@ -65,6 +65,24 @@ class FakeBasePowerProvider(object):
         )
 
 
+class FakeHandler(object):
+    def __init__(self):
+        self.flushed = 0
+
+    def FlushSlowTicks(self):
+        self.flushed += 1
+
+
+class FakeSlowTicking(object):
+    """新版前置的慢速 tick 辅助模块：用来验证 AddPower 会先结清在途刻。"""
+
+    pending = 5
+
+    @classmethod
+    def pending_ticks(cls, handler):
+        return cls.pending
+
+
 class FakeEnergyCubeJunior(object):
     block_name = "skybluetech:energy_cube_junior"
     bound_ui = "EnergyCubeUI"
@@ -82,6 +100,7 @@ class FakeEnergyCubeJunior(object):
         self.enable_input = True
         self.enable_output = True
         self.synced = 0
+        self.handler = FakeHandler()
 
     def CallSync(self):
         self.synced += 1
@@ -136,6 +155,15 @@ def install_fakes():
 
     basic = sys.modules["skybluetech_scripts.skybluetech.server.machinery.basic"]
     basic.BasePowerProvider = FakeBasePowerProvider
+
+    core = types.ModuleType(
+        "skybluetech_scripts.skybluetech.server.machinery.core"
+    )
+    core.__path__ = []
+    sys.modules[core.__name__] = core
+    slow = types.ModuleType(core.__name__ + ".slow_ticking")
+    slow.pending_ticks = FakeSlowTicking.pending_ticks
+    sys.modules[slow.__name__] = slow
 
     export_mod = types.ModuleType(
         "skybluetech_scripts.skybluetech.server.export.machinery"
@@ -234,6 +262,54 @@ def main():
             check(rec[0][2] == power * 5,
                   "%s 单次输出应截断到 %d，实际 %d"
                   % (tier, power * 5, rec[0][2]))
+
+    print("== 慢速 tick（新版前置每 5 刻派发一次，传 elapsed_ticks） ==")
+    for cls, (tier, cn, capacity, power) in zip(registered, TIERS):
+        # 无参调用（旧版前置）仍要可用，且只推进 1 刻的输出上限
+        inst = cls()
+        inst.store_rf = capacity
+        inst._output_nearby = lambda rf: (True, 0)  # 全部送出
+        inst._energy_cube_junior_on_ticking()
+        check(inst.store_rf == capacity - power,
+              "%s 旧版无参回调应只输出 1 刻（%d RF/t）"
+              % (tier, power))
+        # 新版前置一次给 5 刻：输出上限应按 5 倍放大，不能掉到 1/5 吞吐
+        inst2 = cls()
+        inst2.store_rf = capacity
+        inst2._output_nearby = lambda rf: (True, 0)
+        try:
+            inst2._energy_cube_junior_on_ticking(5)
+            ok = True
+        except TypeError as error:
+            ok = False
+            check(False, "%s 慢速 tick 回调必须接受 elapsed_ticks：%r" % (tier, error))
+        if ok:
+            check(inst2.store_rf == capacity - power * 5,
+                  "%s elapsed_ticks=5 应输出 5 刻电量（实际掉 %d）"
+                  % (tier, capacity - inst2.store_rf))
+            check(inst2._power_sample_ticks == 5,
+                  "%s 采样计数应累计 5" % tier)
+        # 20 刻后写一次功率并同步
+        inst3 = cls()
+        inst3.store_rf = capacity
+        inst3._output_nearby = lambda rf: (True, 0)
+        for _ in range(4):
+            inst3._energy_cube_junior_on_ticking(5)
+        check(inst3._power_sample_ticks == 0 and inst3.synced >= 1
+              and inst3.bdata.get("st:output_power", 0) > 0,
+              "%s 满 20 刻应写功率并 CallSync" % tier)
+
+    print("== 入账前结清在途慢速 tick（新版 AddPower） ==")
+    cls, (tier, cn, capacity, power) = registered[0], TIERS[0]
+    inst = cls()
+    inst.store_rf = 0
+    inst.enable_input = True
+    FakeSlowTicking.pending = 5
+    # 容量足够且存量不足 5 刻输出量时，新前置会先 FlushSlowTicks 再入账
+    inst.handler.flushed = 0
+    inst.AddPower(power * 5)
+    check(inst.handler.flushed == 1,
+          "AddPower 应先结清在途慢速 tick（flush=%d）" % inst.handler.flushed)
 
     print("== 传输上限 ==")
     for cls, (tier, cn, capacity, power) in zip(registered, TIERS):

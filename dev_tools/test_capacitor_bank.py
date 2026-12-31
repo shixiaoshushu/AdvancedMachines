@@ -346,11 +346,23 @@ def install_fakes():
         pkg.__path__ = [path]
         sys.modules[name] = pkg
 
-    # srv：CF / LEVEL_ID
+    # srv：CF / LEVEL_ID（旧模块仍保留，兼容直接引用它的代码）
     srv = types.ModuleType("advmachines_scripts.tooldelta.srv")
     srv.CF = FakeCF()
     srv.LEVEL_ID = 0
     sys.modules[srv.__name__] = srv
+
+    # 新版 server/engine_api.py 直接走 mod.server.extraServerApi（现取工厂与关卡 id）
+    mod = types.ModuleType("mod")
+    mod.__path__ = []
+    sys.modules["mod"] = mod
+    mod_server = types.ModuleType("mod.server")
+    mod_server.__path__ = []
+    sys.modules["mod.server"] = mod_server
+    api = types.ModuleType("mod.server.extraServerApi")
+    api.GetEngineCompFactory = lambda: FakeCF()
+    api.GetLevelId = lambda: 0
+    sys.modules["mod.server.extraServerApi"] = api
 
     # utils.timer：ExecLater 进队列，由 flush_later 统一跑
     td = types.ModuleType("advmachines_scripts.tooldelta")

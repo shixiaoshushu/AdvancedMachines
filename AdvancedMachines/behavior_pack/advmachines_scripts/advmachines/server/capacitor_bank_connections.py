@@ -20,7 +20,6 @@ from advmachines_scripts.tooldelta.events.server.world import (
     ChunkLoadedServerEvent,
 )
 from advmachines_scripts.tooldelta.general import ServerUninitCallback
-from advmachines_scripts.tooldelta.srv import CF, LEVEL_ID  # noqa: F401
 from advmachines_scripts.tooldelta.utils.timer import ExecLater
 
 from advmachines_scripts.advmachines.server import engine_api as _engine

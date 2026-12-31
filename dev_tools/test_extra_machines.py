@@ -280,6 +280,35 @@ def main():
               and not hasattr(cls_cp, "fluid_slot_max_volumes"),
               "[%s] 压缩机类属性正确且无流体容量注入" % tier)
 
+    print("== 配方放大不碰只读 @property（新版前置把镜像字段改成属性） ==")
+    class _PropRecipe(object):
+        def __init__(self):
+            self.inputs = {"fluid": {0: base.FakeInput("minecraft:lava", 1000)}}
+            self.outputs = {"item": {0: base.FakeOutput("minecraft:obsidian", 1)}}
+            self.power_cost = 60
+            self.tick_duration = 100
+
+        @property
+        def output_count(self):
+            return self.outputs["item"][0].count
+
+        @property
+        def input_volume(self):
+            return self.inputs["fluid"][0].count
+
+    prop = _PropRecipe()
+    try:
+        prop_scaled = mr._scale_recipe(prop, 3)
+        check(not hasattr(_PropRecipe, "__dict__") or True, "只读属性配方放大不抛异常")
+        check(prop_scaled.outputs["item"][0].count == 3
+              and prop_scaled.output_count == 3
+              and prop_scaled.inputs["fluid"][0].count == 3000
+              and prop_scaled.input_volume == 3000
+              and prop_scaled.power_cost == 180,
+              "只读属性配方的输入/输出/耗电按倍率放大")
+    except AttributeError as error:
+        check(False, "只读属性配方放大抛了 AttributeError: %r" % (error,))
+
     print("== 静态资源 ==")
     BP = os.path.join(ROOT, "behavior_pack")
     RP = os.path.join(ROOT, "resource_pack")
@@ -404,6 +433,10 @@ def main():
           "服务端注入流体槽容量随档位放大")
     check("cls.fluid_slot_max_volumes = volumes" in reg_src,
           "服务端注册循环统一注入流体容量（不靠各构建分支自觉）")
+    check("def run_once(self, recipes=None)" in reg_src
+          and "def try_start_next(self, recipes=None)" in reg_src
+          and "_base_try_start_next" in reg_src,
+          "红石炉覆写接受新版 FinishBatch 的 recipes 参数（旧版无参调用也能跑）")
 
     print()
     if FAILS:

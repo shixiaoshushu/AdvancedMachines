@@ -58,7 +58,6 @@ from advmachines_scripts.tooldelta.events.server.world import (
     ChunkLoadedServerEvent,
 )
 from advmachines_scripts.tooldelta.general import ServerUninitCallback
-from advmachines_scripts.tooldelta.srv import CF, LEVEL_ID
 from advmachines_scripts.tooldelta.utils.timer import ExecLater
 
 from advmachines_scripts.advmachines.common.capacitor_bank_def import (
@@ -1298,7 +1297,7 @@ def RegisterAll():
         ):
             return
         try:
-            dim = CF.CreateDimension(event.player_id).GetEntityDimensionId()
+            dim = _engine.Dimension(event.player_id).GetEntityDimensionId()
         except Exception:
             return
         name = _block_name_at(dim, event.x, event.y, event.z)

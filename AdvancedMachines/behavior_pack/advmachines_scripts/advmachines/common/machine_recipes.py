@@ -294,6 +294,10 @@ def _scale_recipe(recipe, mult):
     # 流体冷却机的 input_fluid_volume / output_item_count、高热流体离心机的
     # input_volume）。只放大 inputs/outputs 里的元素不够，这里一并乘倍率；
     # 少数配方类是对象共享（dict/list 镜像），元素已在上面被放大，这里跳过。
+    # 2026-12 新版前置把这些字段改成了只读 @property（从 inputs/outputs 推导），
+    # 已经随上面的元素一起放大；若还 setattr 会直接抛 AttributeError:
+    # "property 'output_count' has no setter"，让 BuildAll 在第一条配方就失败。
+    # 因此只处理仍然真实存成实例属性的旧式配方类（attr in __dict__ 且不是 property）。
     for attr in (
         "output_count",
         "output_volume",
@@ -303,7 +307,12 @@ def _scale_recipe(recipe, mult):
         "output_fluid_volume",
         "output_item_count",
     ):
-        value = getattr(scaled, attr, None)
+        if isinstance(getattr(type(scaled), attr, None), property):
+            continue
+        values = getattr(scaled, "__dict__", None)
+        if not values or attr not in values:
+            continue
+        value = values[attr]
         if isinstance(value, (int, float)) and not isinstance(value, bool):
             setattr(scaled, attr, value * mult)
     return scaled

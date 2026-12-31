@@ -297,7 +297,15 @@ class _mode_view(object):
 
 
 def _build_redstone(module, base, machine, tier, mult):
-    """红石炉：没有配方表，直接按原版熔炉配方结算，这里自己按 N 份加减。"""
+    """红石炉：没有配方表，直接按原版熔炉配方结算，这里自己按 N 份加减。
+
+    2026-12 新版前置把红石炉换成了 BatchWorkControl（全局慢速 tick + FinishBatch），
+    调用约定变成：
+        FinishBatch() -> run_once(recipes) -> 若成功 try_start_next(recipes)
+    旧版前置则是每 tick `_redstone_furnace_on_ticking` 里直接调
+    `ProcessOnce/run_once/try_start_next`（都不带参数）。
+    这里的覆写全部用"可选参数"写法，两版前置都能跑。
+    """
     Item = module.Item
     SlotReads = module.SlotReads
     flags = module.flags
@@ -329,8 +337,17 @@ def _build_redstone(module, base, machine, tier, mult):
                 return slot
         return None
 
-    def try_start_next(self):
-        base.try_start_next(self)
+    def _base_try_start_next(self, recipes=None):
+        # 新版 base.try_start_next(self, recipes=None)；旧版只有 self 一个参数。
+        if recipes is None:
+            return base.try_start_next(self)
+        try:
+            return base.try_start_next(self, recipes)
+        except TypeError:
+            return base.try_start_next(self)
+
+    def try_start_next(self, recipes=None):
+        _base_try_start_next(self, recipes)
         if not self.IsActive():
             return
         input_item = self.GetSlotItem(0)
@@ -344,23 +361,28 @@ def _build_redstone(module, base, machine, tier, mult):
             # 种类数够但容量不够（前置的 CanOutputItems 只判种类）
             self.SetDeactiveFlag(flags.DEACTIVE_FLAG_OUTPUT_FULL)
 
-    def run_once(self):
+    def run_once(self, recipes=None):
+        # 返回 bool：新版 FinishBatch 只有拿到 True 才会 try_start_next，
+        # 旧版调用方不看返回值（默认 None 也不影响旧路径，但这里统一返回）。
         input_item = self.GetSlotItem(0)
         if input_item is None or input_item.count < mult:
-            return
+            return False
         expected_output = get_output(input_item.newItemName)
         if expected_output is None:
-            return
+            return False
         slot = self._output_slot_for(expected_output, mult)
         if slot is None:
-            return
+            return False
         current = self.GetSlotItem(slot)
         reads = SlotReads(self)
         if not reads.call(self.CanOutputItems, [Item(expected_output, 0, mult)]):
-            return
+            return False
         self.finish_once(input_item, current, expected_output, slot)
+        return True
 
     def finish_once(self, input, output, expected_output, slot=1):
+        # 新版基类签名是 finish_once(input, output, expected_output)（固定槽 1）；
+        # 本覆写多一个 slot 参数并带默认值，由上面的 run_once 传入自己挑的槽。
         if input is None or input.count < mult:
             return
         input.count -= mult
@@ -378,6 +400,7 @@ def _build_redstone(module, base, machine, tier, mult):
         "store_rf_max": GetCapacity(block_name(machine, tier)),
         "MAX_STACK": MAX_STACK,
         "_output_slot_for": _output_slot_for,
+        "_base_try_start_next": _base_try_start_next,
         "ProcessOnce": ProcessOnce,
         "try_start_next": try_start_next,
         "run_once": run_once,

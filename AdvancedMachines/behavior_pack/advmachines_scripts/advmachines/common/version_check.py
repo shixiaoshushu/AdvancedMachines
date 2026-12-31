@@ -24,8 +24,12 @@ VERSION_ERROR_TEXT = (
 WARN_INTERVAL = 1.0   # 常驻播报间隔（秒）
 JOIN_DELAY = 1.0      # 玩家进服后首条警报的延迟（聊天框此时才就绪）
 
-_server_checked = None
-_client_checked = None
+# 每侧版本状态：None=尚未判定 / "ok"=达标 / "low"=前置存在但版本过低。
+# "读不到模块"（None 版本）不缓存 —— 加载顺序可能让本附属先生成，
+# 前置稍后才可导入；以前把一次失败永久缓存，导致真实游戏里一直刷版本警报、
+# 永远不再启动（MC Studio 里前置先就绪所以看不出来）。
+_server_state = None
+_client_state = None
 _loop_started = False
 _join_listened = False
 
@@ -56,27 +60,61 @@ def _read_version(side):
         return None
 
 
+def _state_of(side):
+    # type: (str) -> str
+    """返回 "ok" / "low" / "unknown"。
+
+    - "ok"      版本达标（缓存）；
+    - "low"     前置存在但版本低于要求（缓存）；
+    - "unknown" 当前读不到前置模块/版本号（不缓存，下次再试）。
+      加载顺序（本附属先于前置初始化）时这就是正常瞬态，不能当成永久失败。
+    """
+    global _server_state, _client_state
+    state = _server_state if side == "server" else _client_state
+    if state is not None:
+        return state
+    version = _read_version(side)
+    if version is None:
+        _log("frontend version unavailable on %s, will retry" % side)
+        return "unknown"
+    if version >= FRONTEND_MIN_VERSION:
+        state = "ok"
+    else:
+        state = "low"
+    if side == "server":
+        _server_state = state
+    else:
+        _client_state = state
+    _log(
+        "frontend version %r, need >= %r -> %s"
+        % (version, FRONTEND_MIN_VERSION, "OK" if state == "ok" else "FAIL")
+    )
+    return state
+
+
+def ServerVersionState():
+    # type: () -> str
+    return _state_of("server")
+
+
+def ClientVersionState():
+    # type: () -> str
+    return _state_of("client")
+
+
+def Recheck(side=None):
+    # type: (str | None) -> None
+    """丢弃缓存的状态，下一次查询重新读前置版本号（前置加载完成事件到达时调用）。"""
+    global _server_state, _client_state
+    if side in (None, "server"):
+        _server_state = None
+    if side in (None, "client"):
+        _client_state = None
+
+
 def _version_ok(side):
     # type: (str) -> bool
-    """版本是否达标；结果缓存，整个进程只判一次。"""
-    global _server_checked, _client_checked
-    if side == "server":
-        if _server_checked is None:
-            version = _read_version("server")
-            _server_checked = bool(
-                version is not None and version >= FRONTEND_MIN_VERSION
-            )
-            _log(
-                "frontend version %r, need >= %r -> %s"
-                % (version, FRONTEND_MIN_VERSION, "OK" if _server_checked else "FAIL")
-            )
-        return _server_checked
-    if _client_checked is None:
-        version = _read_version("client")
-        _client_checked = bool(
-            version is not None and version >= FRONTEND_MIN_VERSION
-        )
-    return _client_checked
+    return _state_of(side) == "ok"
 
 
 def ServerVersionOK():

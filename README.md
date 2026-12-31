@@ -194,6 +194,7 @@ AdvancedMachines/
 
 ```bash
 python dev_tools/test_addon_paths.py        # ★ 对着真实前置核验每一处 RequireModule 的路径与导出名
+python dev_tools/test_tooldelta_compat.py   # ★ tooldelta 缺失符号：全量 import 静态解析 + 桩引擎运行时校验
 python dev_tools/test_version_check.py      # 前置版本判定、持续播报、警报文本逐字核对
 python dev_tools/test_energy_cube.py        # 三档能量立方：容量 3 倍递增、功率截断
 python dev_tools/test_capacitor_bank.py     # 电容库：结构判定、电量守恒、接口转发、开关、性能回归
@@ -237,7 +238,7 @@ random / json / math / time / copy / base64 / bisect / calendar / ast`，加上
 | `threading` | `tooldelta/internal.py` 改成借白名单内的 `logging.threading`（logging 内部已导入 threading）拿线程 ident |
 | `re` | `richer_text/parser.py` 的参数串解析改成手写扫描（与旧正则行为一致） |
 
-`dev_tools/test_import_whitelist.py` 会扫全部 120 个 .py 的 import；改脚本包后必跑。
+`dev_tools/test_import_whitelist.py` 会扫全部 122 个 .py 的 import；改脚本包后必跑。
 
 
 ## 升级物品与升级链
@@ -467,3 +468,108 @@ python dev_tools/sync_clone.py --check   # 只校验
 - 服务端与客户端代码互不 import；跨端只用 `CustomS2CEvent` / `CustomC2SEvent`。
 - 跨包访问前置只走 `common/modules.py` 的 `ImportModule` / `RequireModule`，禁止直接 `import skybluetech_scripts...`。
 - `manifest.json` 里两个 uuid 生成后不再改动；发版只升 `version`（联机校验用）。
+
+
+## 2026-12 前置（蔚蓝科技）更新适配
+
+参考前置 `内容参考/SkyblueTech-Mod-dev` 已更新到 GitHub `DoyenStudio/SkyblueTech-Mod` 的
+`dev` 分支最新提交（2026-12-26，`89c73bf6`，包内文件逐一比对一致；参考目录不入库）。
+本次更新前置内部改动很大（239 个脚本改动 / 79 新增），本附录记录与本附属"嫁接"直接相关的结论。
+
+### 1. tooldelta 子模块完整性（重要）
+
+压缩包来自分支导出，`behavior_pack/skybluetech_scripts/tooldelta/` 是**空的**（git submodule
+不含在 archive 里）。已按 `.gitmodules` 从 `SuperScript-PRC/ToolDeltaMod` 的 `skybluetech` 分支
+（`8e502107`，2026-11-15，87 个文件）补全：其余文件与上游逐字节一致、85 个 py 全部可编译；
+`tooldelta/srv.py` 与 `tooldelta/events/client/` 随后按下文补进了缺失符号与两个新事件文件。
+
+但**新版前置代码依赖的 tooldelta 比公开分支更新**：`SkyblueTech-Mod@dev` 指向的子模块提交是
+`1b00ff28f58696072ad4a18814ef58dff0846af5`，在公开的 ToolDeltaMod 仓库（含 main / skybluetech /
+lite / endernet）里**不存在**。新版前置有 7 个符号在公开的 tooldelta 中没有定义：
+
+| 缺失符号 | 被谁引用（节选） |
+|---|---|
+| `tooldelta.srv.GetItemComp` | `server/container_items.py`、`server/transmitters/item_pipe/logic.py` |
+| `tooldelta.srv.GetBlockInfoComp` | `server/export/energy.py`、`server/transmitters/{base,fluid_pipe,item_pipe}/logic.py` |
+| `tooldelta.srv.GetBlockStateComp` | `server/machinery/basic/base_machine.py`、`server/transmitters/*/logic.py` |
+| `tooldelta.srv.GetBlockEntityDataComp` | `server/transmitters/base/{define,logic}.py`、`fluid_pipe/define.py` |
+| `tooldelta.srv.GetChunkSourceComp` | `server/export/energy.py` |
+| `tooldelta.events.client.PhysXPostSimulateClientEvent` | `client/machinery/electromagnet.py` |
+| `tooldelta.events.client.PlaySoundClientEvent` | `client/tools/armor_sound.py` |
+
+**已在本地 tooldelta 副本补齐（2026-12-31）**，按网易 ModAPI 文档实现，调用方不改：
+
+- `tooldelta/srv.py`：新增 5 个组件获取器，**每次调用现取** `GetEngineCompFactory()` 与
+  `GetLevelId()`（不用模块级 `CF` / `LEVEL_ID`，避免退出重进存档后拿到失效组件）：
+  `GetItemComp → CreateItem`、`GetBlockInfoComp → CreateBlockInfo`（`GetBlockNew` / `GetBlockTags`）、
+  `GetBlockStateComp → CreateBlockState`（`GetBlockStates` / `SetBlockStates`）、
+  `GetBlockEntityDataComp → CreateBlockEntityData`（可变代理，`bdata[k] = v` 直接落盘）、
+  `GetChunkSourceComp → CreateChunkSource`（`CheckChunkState`）。
+- `tooldelta/events/client/sound.py`（新）：`PlaySoundClientEvent`，引擎参数 `name / pos / volume /
+  pitch / cancel` 映射为 `soundName / pos / volume / pitch`（`armor_sound.py` 读 `event.soundName`），
+  `cancel()` 写回原始 `cancel=True`。
+- `tooldelta/events/client/physx.py`（新）：`PhysXPostSimulateClientEvent`，暴露 `dimensionId` /
+  `deltaTime`（缺省 0.05）；事件名保留文档要求的大写 `PhysX`（`electromagnet.py` 的每个物理步回调）。
+- `tooldelta/events/client/__init__.py`：导出上面两个事件类。
+
+补丁同时写进两份 vendored 副本：`内容参考/SkyblueTech-Mod-dev` 与 `AdvancedMachines` 自带的
+`tooldelta`（保持一致；本附属自身不依赖这 7 个符号，新增文件无白名单外 import）。**注意**：
+`内容参考/` 不入库；若单独部署上游版蔚蓝科技，其 `skybluetech_scripts/tooldelta` 也必须带这份
+补丁（或等前置作者发布 `1b00ff28`），否则 `base_machine.py` 在模块顶层就 `ImportError`，整个前置
+加载失败 —— 能同时解释"MC Studio 本地能跑、真实游戏不能用"、"版本检测一直卡"、"引擎接入有问题"。
+
+### 2. 本附属已修复的新前置不兼容点
+
+1. **配方缩放崩溃（致命）**：新版前置把 `MaceratorRecipe.output_count` / `MagmaFurnaceRecipe.output_volume`
+   / `MagmaCentrifugeRecipe.input_volume` 等镜像字段改成了只读 `@property`（由 `inputs/outputs` 推导）。
+   我们的 `_scale_recipe` 之前对这些字段 `setattr` 会直接抛 `AttributeError: property has no setter`，
+   导致 `BuildAll()` 在第一条配方（磨粉机）就失败 → 配方表/容量全空 → 所有机器不可用。
+   现在只对仍真实存在实例属性（`__dict__` 且非 property）的旧式类做镜像缩放；新类由元素缩放自动带出。
+2. **能量立方慢速 tick**：新版 `EnergyCubeJunior` 改为 `use_global_tick` + `SubscribeOnSlowTicking`，
+   回调会传 `elapsed_ticks`（通常 5）。原来的 `_energy_cube_junior_on_ticking(self)` 不接受参数，
+   每 5 刻抛一次 TypeError；且缺少按刻数放大输出与 `AddPower` 前的在途刻结清。
+   现在 `_on_ticking(self, elapsed_ticks=1)` 兼容新旧两版（无参=1 刻；5 刻则按 5 倍输出并推进采样），
+   `_add_power` 在前置暴露 `slow_ticking` 模块时先 `FlushSlowTicks()`。
+3. **红石炉新版 BatchWorkControl**：新版红石炉基类改成 `BatchWorkControl`：
+   `AdvanceWorkTicks` → `FinishBatch()` → `run_once(recipes)` → 成功再 `try_start_next(recipes)`。
+   原来覆写的 `run_once(self)` / `try_start_next(self)` 不接参数且不返回布尔值，会 TypeError 且不续批。
+   现在两个方法都改为 `(self, recipes=None)`，`run_once` 返回 `True/False`，`base.try_start_next`
+   调用做了新旧签名兼容（旧版只有 `self` 的签名会 TypeError 时退回无参调用）。
+4. **版本检测卡死**：`version_check` 把"读不到前置模块"（加载顺序导致 `ImportModule` 返回 None）
+   也永久缓存成失败，且 `entry.init_server` 失败时直接 return —— 真实游戏里本附属先初始化就会
+   永远刷版本警报、绝不启动，且不再订阅前置 Loaded 事件。现在：
+   - 版本状态三态 `ok / low / unknown`，只有 `ok`、`low` 才缓存，`unknown` 每次重读；
+   - `entry` 无论版本状态如何都先订阅 `SkyblueTech{Server,Client}Loaded`；
+   - `unknown` 时按 0.5s 间隔有限重试（20 次 ≈ 10s），期间前置就绪（或 Loaded 事件到达后
+     `Recheck`）立即通过并启动；确认 `low` 或重试耗尽才进入常驻警报；
+   - 新增 `ServerVersionState/ClientVersionState/Recheck` 供排查与热恢复。
+5. **引擎接入缓存失效**：`server/engine_api.py` 不再从 `tooldelta.srv` 导入模块级的
+   `CF = GetEngineCompFactory()` / `LEVEL_ID = GetLevelId()`（脚本包 import 时固定，真实游戏
+   退出存档重进/切关卡后失效，MC Studio 新进程看不出来）。改为每次现取工厂与关卡 id、
+   缓存按 level id 分桶自动清空；`capacitor_banks` / `debug` / `capacitor_bank_connections`
+   不再直接 import `tooldelta.srv`。
+6. **其它已核对兼容项**：`export.energy` 的 `RegisterEnergyProvider / CAPABILITIES` 协议未变，
+   外部端点仍需 `storageIdentity/acceptsActivePush`（本模组已有）；8 台基础机器的配方类
+   （`FreezerRecipe` 等）与客户端 UI 基类/工具函数签名未变；`SkybluePanelLib.json` 只新增了一个
+   控件，`status_ring/info_panel/structure_not_finished_tip` 未变；加工台/枚举常量仍存在。
+
+### 3. 已知但未改动（不影响运行）
+
+- 新版前置的熔岩炉 `item_output_slots = ()`（改为纯流体产出），本附属仍按旧版给它分档加了物品
+  输出槽与对应界面格子（产物只有流体，槽位闲置）。改它需要重生成方块容器与界面并调整槽位表断言。
+- 新版前置的机器方块统一 `netease:block_entity: {"tick": false}`（走全局 tick）。本附属机器方块
+  仍是 `tick: true`：新前置的 `on_block_entity_tick` 会按 `use_global_tick` 跳过我们（不会双 tick），
+  只是每台每 tick 多一次引擎事件派发；保留 `tick: true` 是为了同时兼容旧版前置。
+- tooldelta 缺失的 7 个符号已按 ModAPI 文档补齐（见第 1 节）：参考目录与 AdvancedMachines 副本的
+  `srv.py` / `events/client/{__init__,sound,physx}.py` 一致，由 `test_tooldelta_compat.py` 守护。
+
+### 4. 自检
+
+- 新增/加强回归：`test_extra_machines`（只读 `@property` 配方缩放、红石炉参数签名）、
+  `test_energy_cube`（无参 1 刻、`elapsed_ticks=5` 输出放大、20 刻采样、`AddPower` 结清在途刻）、
+  `test_version_check`（`unknown` 不缓存、稍后可导入转 `ok`、`Recheck`）、
+  `test_capacitor_bank`（引擎桩改为 `mod.server.extraServerApi` 现取工厂/关卡 id）。
+- 新增 `test_tooldelta_compat`：静态解析两个脚本包对 tooldelta 的全部 import（含相对导入、星号
+  重导出、包再导出），桩引擎导入后逐个调用 5 个组件获取器（校验工厂方法名与"每次现取当前关卡
+  id"）、两个客户端事件的字段映射 / `cancel()` / 事件总线派发、两份副本逐字节一致。
+- 15 项自检全部通过；全脚本 `py_compile` 通过。

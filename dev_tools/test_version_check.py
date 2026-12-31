@@ -185,6 +185,30 @@ def main():
         got = vc.ServerVersionOK()
         check(got == expect, "%s（版本 %r，实际 %r）" % (label, version, got))
 
+    print("== 读不到模块是瞬态，不能永久缓存失败（加载顺序） ==")
+    reset()
+    vc, _ = install_fakes(None, module_present=False)
+    check(vc.ServerVersionState() == "unknown", "模块不可导入时状态应为 unknown")
+    check(vc.ServerVersionOK() is False, "unknown 时 ServerVersionOK 应为 False")
+    # 模拟前置稍后才可导入（真实游戏里本附属可能先初始化）
+    api = sys.modules["mod.server.extraServerApi"]
+    later = types.ModuleType("later")
+    later.MOD_VERSION = (2, 0, 0)
+    api.ImportModule = lambda path: later
+    check(vc.ServerVersionState() == "ok" and vc.ServerVersionOK() is True,
+          "前置稍后可导入后应变为 ok（之前的失败不应被缓存）")
+    # 低版本会被缓存为 low；Recheck 后重读
+    reset()
+    vc, _ = install_fakes((1, 0, 0))
+    check(vc.ServerVersionState() == "low", "低版本状态应为 low")
+    api = sys.modules["mod.server.extraServerApi"]
+    newer = types.ModuleType("newer")
+    newer.MOD_VERSION = (2, 0, 0)
+    api.ImportModule = lambda path: newer
+    check(vc.ServerVersionState() == "low", "低版本状态应被缓存")
+    vc.Recheck("server")
+    check(vc.ServerVersionState() == "ok", "Recheck 后应重新读取并变 ok")
+
     print("== 取不到版本号 ==")
     for label, args, kwargs in (
         ("模块里没有 MOD_VERSION", ((2, 0, 0),), dict(has_const=False)),

@@ -5,7 +5,8 @@
 !am ping    让服务端向该玩家发一条 S2C 事件，验证跨端通路
 """
 from advmachines_scripts.tooldelta.events.basic import ServerEvent
-from advmachines_scripts.tooldelta.srv import CF
+
+from advmachines_scripts.advmachines.server import engine_api as _engine
 
 from advmachines_scripts.advmachines.common.const import (
     DEBUG,
@@ -40,7 +41,7 @@ class ServerChatEvent(ServerEvent):
 
 
 def _notify(player_id, text, color="§b"):
-    CF.CreateMsg(player_id).NotifyOneMessage(player_id, text, color)
+    _engine.Msg(player_id).NotifyOneMessage(player_id, text, color)
 
 
 @ServerChatEvent.Listen()
