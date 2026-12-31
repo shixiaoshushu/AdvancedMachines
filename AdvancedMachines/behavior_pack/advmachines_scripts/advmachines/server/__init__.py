@@ -83,6 +83,14 @@ def Init():
 
     _safe("capacitor_bank_connections", _capacitor_connections)
 
+    def _radium_energy():
+        # 电容库输入/输出口接入 Radium 能量能力层（Radium 不在时自动跳过）
+        from advmachines_scripts.advmachines.server import radium_energy
+
+        radium_energy.Init()
+
+    _safe("radium_energy", _radium_energy)
+
     def _workstation():
         # 产线机器的机件加工台配方（两端各注册一次，这里是服务端那份）
         from advmachines_scripts.advmachines.common import workstation_recipes

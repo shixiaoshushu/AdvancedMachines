@@ -253,7 +253,7 @@ def _resolve(position, dimension, face):
 def Register():
     # type: () -> bool
     """注册外部能量端点；主包没有这套导出时返回 False（调用方不切非能源标记）。"""
-    global _energy, _pool, _token, _inited
+    global _energy, _pool, _token
     if _token is not None:
         return True
 

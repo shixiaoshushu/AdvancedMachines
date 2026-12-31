@@ -10,7 +10,7 @@
 MOD_NAME = "AdvancedMachines"
 
 # Mod 版本：与 manifest.json 的两处 version 保持一致
-MOD_VERSION = "0.0.1"
+MOD_VERSION = "0.0.4"
 
 # 内容命名空间，自定义方块 / 物品的 identifier 前缀，如 advmachines:crusher
 NAMESPACE = "advmachines"

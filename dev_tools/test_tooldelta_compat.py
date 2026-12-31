@@ -47,12 +47,10 @@ SCRIPT_ROOTS = (
 
 FAILS = []
 
-# 由所属包的 __init__.py 在运行时 setattr 挂到模块上的名字（`_typing/__init__.py`、
-# `extensions/typing/__init__.py`），静态 AST 看不到，跳过。
-RUNTIME_ATTACHED = {
-    "_typing._void": ("Generic", "TypeVar"),
-    "extensions.typing._fake": ("Generic", "TypeVar"),
-}
+# 历史上 `_typing/_void` / `extensions/typing/_fake` 的 Generic/TypeVar 是被所属包
+# __init__.py 在运行时 setattr 挂上去的，静态看不到；打包审核 E0611 之后这两份文件
+# 已直接定义同名变量，白名单清空。若未来又出现运行时挂载的名字，登记在这里。
+RUNTIME_ATTACHED = {}
 
 
 def check(ok, msg):

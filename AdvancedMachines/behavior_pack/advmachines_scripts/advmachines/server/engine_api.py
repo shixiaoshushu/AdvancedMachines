@@ -78,6 +78,19 @@ def Msg(player_id):
     return Factory().CreateMsg(player_id)
 
 
+def LevelComponent(namespace, name):
+    # type: (str, str) -> object
+    """取已注册的关卡级组件（不创建）；不存在时返回 None。
+
+    用于可选兼容层（如 Radium 的 `radium:transfer`）：用 GetComponent 而不是
+    CreateComponent，对方未加载时不会凭空造出组件。
+    """
+    try:
+        return _api.GetComponent(LevelId(), namespace, name)
+    except Exception:
+        return None
+
+
 def Reset():
     # type: () -> None
     """服务端卸载时清掉，避免重连后拿到上一局的失效门面。"""

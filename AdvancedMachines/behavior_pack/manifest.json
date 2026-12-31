@@ -4,14 +4,14 @@
         "name": "AdvancedMachinesBehaviorPack",
         "description": "AdvancedMachines 行为包",
         "uuid": "ed617092-85db-470f-a922-1377679c99ee",
-        "version": [0, 0, 1],
+        "version": [0, 0, 4],
         "min_engine_version": [1, 18, 0]
     },
     "modules": [
         {
             "type": "data",
             "uuid": "1ebc539c-a246-4d47-bd8c-54f7a7024b5b",
-            "version": [0, 0, 1]
+            "version": [0, 0, 4]
         }
     ]
 }

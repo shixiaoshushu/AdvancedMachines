@@ -190,11 +190,60 @@ AdvancedMachines/
   会抛 `ValueError("UI not found: ...")` 并打断同一事件的后续派发。界面 key 只在客户端
   `RegisterScreenProxy` 时用（`UI_KEY` / `UI_KEY_INPUT` / `UI_KEY_OUTPUT`）。
 
+## Radium 能量兼容层接入（2027-01）
+
+Radium（`radium_scripts`，关卡组件 `radium:transfer`，能力 `radium:energy`）是可选的
+能量 / 流体 / 物品能力库：方块按 identifier 注册 provider，其它模组的 Radium 兼容传输
+通过 `api.query("radium:energy", dim, pos, face)` 拿到带事务语义（probe → commit /
+abort，Cell 状态 + 守卫）的能量端点。
+
+**哪些有电的方块已经能被 Radium 看到**
+- 29 台加工机器 + 3 台能量立方：它们继承前置机器并登记在前置机器注册表里，前置
+  `transferlib.discover` 会自动为它们登记 radium 端口（普通机器用 `_radium_rf` Cell，
+  能量立方/电池矩阵等有专门处理）；无需本模组重复注册。
+- 电容库输入 / 输出口：只是本模组自研、且被标成 `is_non_energy_machine` 的机器，
+  前置不登记；新增 `server/radium_energy.py` 直接向 Radium 注册它们（见下）。
+- 电容库控制器 / 框架：不是对外端点（控制器 `energy_io_mode` 六面 2，框架不绑接口），
+  不注册 Radium provider；电量只能经输入 / 输出口进出。
+
+**`server/radium_energy.py` 的做法**
+- 探测：`engine_api.LevelComponent("radium", "transfer")`（`GetComponent`，不创建组件），
+  校验 `API_VERSION`（主版本 1、次版本 ≥ 1）并试开一次事务；每 20 tick 轮询一次
+  （`OnSimTickServerEvent`），Radium 不在时静默跳过、不产生日志。
+- 注册：`api.register_provider(api.ENERGY, advmachines:capacitor_bank_io_input / _output, provider)`。
+  同 block 已被别的集成登记时（热重载等）沿用已有 provider，不覆盖、不抛错。
+- 存储映射：每个控制器建一个 `api.create_cell`：
+  - `read` → `int(controller._total_cache)`；
+  - `apply(state)` → 与当前镜像比较，多则 `_fill_frames`、少则 `_drain_frames`，
+    同步改 `_total_cache` 并标 `_dirty`（提交失败时 Radium 会用原值回调 `apply` 回滚）；
+  - `persist()` → `controller.FlushFrames()`（落盘仍走框架方块实体，tick 末也会兜底 flush）；
+  - `valid()` → `controller._is_current()`（控制器被替换/卸载即失效）。
+- 输入口 handler：`can_insert = 开关 + CanAccept + 上限>0`，`can_extract=False`，
+  `max_insert = controller.GetEnergyTransferLimits(5)[0]`（**扣掉在途 `_reserved`**，
+  保证旧端点票据退回时框架有空间，不会丢电），`on_insert` 回写 `_input_sum`。
+- 输出口 handler：`can_extract = 开关 + CanSupply + 上限>0`，`can_insert=False`，
+  `max_extract = GetEnergyTransferLimits(5)[1]`（当前镜像存量），`on_extract` 回写 `_output_sum`。
+  不设单口速率上限，与接口"只受框架容量 / 存量约束"的既有口径一致。
+- 接口关闭、结构拆散、未绑定控制器时 provider 返回 `None` —— 与旧端点
+  `canExtract/canReceive` 的判定一致，电线会把该口从接入点里摘掉 / 不接入。
+- 与旧路径共存：`capacitor_bank_energy_port.py` 注册的前置外部端点保留，老前置 /
+  旧消费者仍走它；两条路径改的是同一套控制器镜像和框架缓存，同 tick 交替搬运不会重复扣电。
+  输入口上限扣 `_reserved` 就是为了两种票据混用时电既不超容也不丢失。
+- 同控制器输入口与输出口共享同一个 Cell（`storage_ids` 相同），Radium 的
+  `distribute_energy` 会按同 storage 跳过，不会自充。
+
+**自检**：`dev_tools/test_radium_bridge.py` 直接加载本地参考
+`内容参考/Radium/behavior_pack/radium_scripts/radium/core` 的真实 `TransferService`
+（事务/守卫/provider 注册全是真代码），控制器替身与 `capacitor_banks.py` 同协议，
+覆盖探测、注册、输入/输出方向、事务中止与提交失败回滚、开关/绑定/结构失效、
+同 storage 不自充、在途预留不被挤占。参考目录不入库，缺少时脚本打印 SKIP 返回 0。
+
 ## 自检（不用启动游戏）
 
 ```bash
 python dev_tools/test_addon_paths.py        # ★ 对着真实前置核验每一处 RequireModule 的路径与导出名
 python dev_tools/test_tooldelta_compat.py   # ★ tooldelta 缺失符号：全量 import 静态解析 + 桩引擎运行时校验
+python dev_tools/test_radium_bridge.py      # ★ Radium 能量兼容层：真实 TransferService 验证电容库接口接入
 python dev_tools/test_version_check.py      # 前置版本判定、持续播报、警报文本逐字核对
 python dev_tools/test_energy_cube.py        # 三档能量立方：容量 3 倍递增、功率截断
 python dev_tools/test_capacitor_bank.py     # 电容库：结构判定、电量守恒、接口转发、开关、性能回归
@@ -238,7 +287,7 @@ random / json / math / time / copy / base64 / bisect / calendar / ast`，加上
 | `threading` | `tooldelta/internal.py` 改成借白名单内的 `logging.threading`（logging 内部已导入 threading）拿线程 ident |
 | `re` | `richer_text/parser.py` 的参数串解析改成手写扫描（与旧正则行为一致） |
 
-`dev_tools/test_import_whitelist.py` 会扫全部 122 个 .py 的 import；改脚本包后必跑。
+`dev_tools/test_import_whitelist.py` 会扫全部 123 个 .py 的 import；改脚本包后必跑。
 
 
 ## 升级物品与升级链
@@ -513,7 +562,14 @@ lite / endernet）里**不存在**。新版前置有 7 个符号在公开的 too
 - `tooldelta/events/client/__init__.py`：导出上面两个事件类。
 
 补丁同时写进两份 vendored 副本：`内容参考/SkyblueTech-Mod-dev` 与 `AdvancedMachines` 自带的
-`tooldelta`（保持一致；本附属自身不依赖这 7 个符号，新增文件无白名单外 import）。**注意**：
+`tooldelta`（保持一致；本附属自身不依赖这 7 个符号，新增文件无白名单外 import）。
+
+**2027-01-01 打包审核 E0611 修复**：`_typing/_void.py` 与 `extensions/typing/_fake.py`
+新增模块级 `Generic = FakeGeneric` / `TypeVar = FakeTypeVar`。审核的静态检查
+（pylint `no-name-in-module`）要求 `from ._fake import Generic, TypeVar` 能静态解析，
+而上游是在 `if 0>1: import typing` 死代码里赋值 + 运行时 `setattr` 挂载 ——
+`import typing` 违反错误码 18 的模块白名单，所以改成直接绑到假实现上，
+运行时语义与上游 `setattr` 完全一致（`test_tooldelta_compat` 的运行时桩已验证）。**注意**：
 `内容参考/` 不入库；若单独部署上游版蔚蓝科技，其 `skybluetech_scripts/tooldelta` 也必须带这份
 补丁（或等前置作者发布 `1b00ff28`），否则 `base_machine.py` 在模块顶层就 `ImportError`，整个前置
 加载失败 —— 能同时解释"MC Studio 本地能跑、真实游戏不能用"、"版本检测一直卡"、"引擎接入有问题"。
@@ -572,4 +628,5 @@ lite / endernet）里**不存在**。新版前置有 7 个符号在公开的 too
 - 新增 `test_tooldelta_compat`：静态解析两个脚本包对 tooldelta 的全部 import（含相对导入、星号
   重导出、包再导出），桩引擎导入后逐个调用 5 个组件获取器（校验工厂方法名与"每次现取当前关卡
   id"）、两个客户端事件的字段映射 / `cancel()` / 事件总线派发、两份副本逐字节一致。
-- 15 项自检全部通过；全脚本 `py_compile` 通过。
+- 新增 `test_radium_bridge`（真实 Radium 核心）见"Radium 能量兼容层接入"一节。
+- 16 项自检全部通过；全脚本 `py_compile` 通过。
